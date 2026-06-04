@@ -317,7 +317,8 @@ export default function App() {
   )
 
   const filteredLinks = useMemo(() => {
-    const visible = links.filter((l) => l.visible)
+    const visibleCatIds = new Set(visibleCategories.map((c) => c.id))
+    const visible = links.filter((l) => l.visible && visibleCatIds.has(l.categoryId))
     if (!query.trim()) return visible
     const q = query.toLowerCase()
     return visible.filter(
@@ -326,7 +327,7 @@ export default function App() {
         l.subtitle?.toLowerCase().includes(q) ||
         l.url.toLowerCase().includes(q),
     )
-  }, [links, query])
+  }, [links, query, visibleCategories])
 
   function scrollToCategory(catId: string) {
     setActiveCategory(catId)

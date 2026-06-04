@@ -463,7 +463,7 @@ function CategoriesTab({ categories, customColors, onCategoriesChange, onSaveCus
                     onClick={() => { updateCategory(cat.id, { visible: !cat.visible }); onCategoriesChange(categories.map((c) => c.id === cat.id ? { ...c, visible: !cat.visible } : c)) }}
                     className={`text-xs px-2 py-1 rounded-md transition-colors ${cat.visible ? 'text-emerald-600 bg-emerald-50' : 'text-neutral-400 bg-neutral-50'}`}
                   >
-                    {cat.visible ? '显示' : '隐藏'}
+                    {cat.visible ? '隐藏' : '显示'}
                   </button>
                   <button onClick={() => startEdit(cat)} className="p-1.5 text-neutral-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
                     <Edit3 size={14} />
@@ -649,7 +649,7 @@ function LinksTab({ links, categories, customColors, onLinksChange, onSaveCustom
                     onClick={() => { updateLink(link.id, { visible: !link.visible }); onLinksChange(links.map((l) => l.id === link.id ? { ...l, visible: !link.visible } : l)) }}
                     className={`text-xs px-2 py-1 rounded-md ${link.visible ? 'text-emerald-600 bg-emerald-50' : 'text-neutral-400 bg-neutral-50'}`}
                   >
-                    {link.visible ? '显示' : '隐藏'}
+                    {link.visible ? '隐藏' : '显示'}
                   </button>
                   <button onClick={() => { setEditId(link.id); setEditData({ ...link }); setAdding(false) }} className="p-1.5 text-neutral-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
                     <Edit3 size={14} />
@@ -829,7 +829,7 @@ function AdsTab({ ads, customColors, onAdsChange, onSaveCustomColor }: { ads: Ad
                     onClick={() => { updateAd(ad.id, { visible: !ad.visible }); onAdsChange(ads.map((a) => a.id === ad.id ? { ...a, visible: !ad.visible } : a)) }}
                     className={`text-xs px-2 py-1 rounded-md ${ad.visible ? 'text-emerald-600 bg-emerald-50' : 'text-neutral-400 bg-neutral-50'}`}
                   >
-                    {ad.visible ? '显示' : '隐藏'}
+                    {ad.visible ? '隐藏' : '显示'}
                   </button>
                   <button onClick={() => { setEditId(ad.id); setEditData({ ...ad }); setAdding(false) }} className="p-1.5 text-neutral-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
                     <Edit3 size={14} />
@@ -1198,7 +1198,7 @@ function MarqueeTab({ marquees, customColors, onMarqueesChange, onSaveCustomColo
                     }}
                     className={`text-xs px-2 py-1 rounded-md transition-colors ${item.visible ? 'text-emerald-600 bg-emerald-50' : 'text-neutral-400 bg-neutral-50'}`}
                   >
-                    {item.visible ? '显示' : '隐藏'}
+                    {item.visible ? '隐藏' : '显示'}
                   </button>
                   <button
                     onClick={() => { setEditId(item.id); setEditData({ ...item }); setAdding(false) }}
