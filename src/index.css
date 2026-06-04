@@ -56,6 +56,11 @@ input[type='color']::-webkit-color-swatch {
   animation-play-state: paused;
 }
 
+/* iOS 安全区域适配 */
+.pb-safe {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
 /* 搜索框过渡动画 */
 .search-input-enter {
   opacity: 0;

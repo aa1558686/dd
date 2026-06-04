@@ -455,7 +455,7 @@ export default function App() {
           <MarqueeBanner items={marquees} />
         </div>
 
-        <div className="w-full max-w-7xl mx-auto px-3 md:px-8 py-4">
+        <div className="w-full max-w-7xl mx-auto px-3 md:px-8 pt-4 pb-24 md:pb-6">
           {/* 精品推荐 / 广告位 */}
           <AnimatePresence>
             {!query && visibleAds.length > 0 && (
@@ -468,7 +468,7 @@ export default function App() {
                 <h2 className="text-xs font-semibold text-neutral-400 uppercase tracking-widest mb-3">
                   精品推荐
                 </h2>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {visibleAds.map((ad) => (
                     <AdCard key={ad.id} ad={ad} />
                   ))}
@@ -493,7 +493,7 @@ export default function App() {
                   <p className="text-neutral-300 text-xs mt-1">试试其他关键词？</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
                   {[...filteredLinks].sort((a, b) => a.order - b.order).map((link) => (
                     <LinkCard key={link.id} link={link} />
                   ))}
@@ -523,7 +523,7 @@ export default function App() {
                     <h2 className="text-sm font-semibold text-neutral-700">{cat.name}</h2>
                     <span className="text-xs text-neutral-300 ml-1">{catLinks.length}</span>
                   </div>
-                  <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
+                  <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-2.5">
                     {catLinks.map((link) => (
                       <LinkCard key={link.id} link={link} />
                     ))}
@@ -534,6 +534,30 @@ export default function App() {
           )}
         </div>
       </main>
+
+      {/* ── 手机端底部分类导航栏 ─────────────────────────────── */}
+      {!isDesktop && (
+        <nav className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-sm border-t border-neutral-100 flex overflow-x-auto scrollbar-hide px-1 pb-safe">
+          {visibleCategories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => scrollToCategory(cat.id)}
+              className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl flex-shrink-0 transition-colors min-w-[64px] ${
+                activeCategory === cat.id
+                  ? 'text-neutral-900'
+                  : 'text-neutral-400'
+              }`}
+            >
+              <LucideIcon
+                name={cat.icon}
+                size={20}
+                className={activeCategory === cat.id ? 'text-neutral-800' : 'text-neutral-400'}
+              />
+              <span className="text-[10px] font-medium truncate max-w-[60px]">{cat.name}</span>
+            </button>
+          ))}
+        </nav>
+      )}
 
       {/* ── 管理后台浮层 ─────────────────────────────────────── */}
       <AnimatePresence>
